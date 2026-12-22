@@ -126,3 +126,6 @@ Real timestamps (IST, +05:30). Every decision, verification run, and agent mista
 - Browser-tested `/`, `/rulebook`, `/method`, and `/accuracy` at 360, 768, and 1440 CSS pixels: all 12 checks had no horizontal overflow; each page’s initial content begins at the header bottom (no initial sticky-header overlap).
 - Re-ran `npm run typecheck`, `npm run test` (9 files, 34 tests), and `npm run build`; all passed. Production-browser analysis of the supplied clip decoded 189 frames, confirmed the suggested bar center, detected 2 complete reps, and showed the documented suitability downgrade.
 - A first screenshot crop used unsuitable viewport coordinates and produced a clipped/blank capture. Replaced it with verified browser captures that omit the video column; the final six README screenshots were visually inspected.
+
+## 2026-12-22 22:24:52 +05:30 — Published to GitHub
+- Pushed the verified source and UI-only screenshots to `https://github.com/ashwekkalgutkar/Plumb` on `main`. GitHub confirmed source commit `35bf13359fb38bd494d191eb55e1258b91f67148`; the local branch matched `origin/main` and the worktree was clean.
