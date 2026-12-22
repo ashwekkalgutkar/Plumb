@@ -1,0 +1,263 @@
+version: "1.0"
+reference_note: "Reference pages 1-35 correspond to combined PDF pages 4-38 (reference_page = pdf_page - 3)."
+rules:
+  - id: depth
+    title: "Squat depth (below parallel)"
+    ref_pages: [2, 15, 17, 33, 35]
+    paraphrase: "At the bottom of the squat, the hip joint (apex of the crease of the shorts) drops below level with the top of the kneecap. Merely making the underside of the thigh parallel to the floor is a partial squat (Fig. 2-10, p. 17)."
+    required_landmarks: [hip, knee, ankle]
+    assessable: "yes"
+    measurement_key: depthDiff
+    source_value: "Hip landmark (B) drops below level with the top of the patella (A) — vertical difference > 0 (p. 2, p. 15)."
+    our_tolerance:
+      label: "Engineering tolerance (not in reference)"
+      metric: min
+      value: 0.0
+      unit: "leg_lengths"
+      reason: "0.0 matches the reference parallel plane (hip Y below knee Y in image coords). Joint centers only approximate the shorts crease and top of patella, so ± uncertainty includes a 0.025 leg-length proxy buffer; borderline calls flip to Cannot assess."
+    advisory: false
+    feedback_meet: "Hip joint dropped below knee level at the bottom of the rep, meeting the full-depth standard (joint centers estimate the shorts crease and top of patella)."
+    feedback_miss: "Hip joint stayed above knee level at the bottom of the rep. Focus on reaching full depth below parallel."
+    feedback_cannot_assess: "Depth could not be called reliably because hip/knee visibility was too low or landmark uncertainty spanned the parallel plane."
+    enabled: true
+
+  - id: bar_over_midfoot
+    title: "Bar over midfoot"
+    ref_pages: [6, 7, 8, 9, 11]
+    paraphrase: "The loaded barbell should stay balanced vertically over the middle of the foot (midpoint of the shoe sole, under the arch). With light weights, the bar may sit slightly forward of midfoot for stability (p. 8)."
+    required_landmarks: [heel, foot_index, bar]
+    assessable: "yes"
+    measurement_key: barMidfootMax
+    source_value: "Barbell vertically over the midfoot (halfway between heel and toe of the shoe sole); light bars may sit forward (p. 8, p. 11)."
+    our_tolerance:
+      label: "Engineering tolerance (not in reference)"
+      metric: abs_max
+      value: 0.25
+      warmup_value: 0.45
+      unit: "foot_lengths"
+      reason: "The reference states 'directly over the midfoot' without a numeric margin (and notes zero tolerance approaches 1RM). For video analysis we allow ±0.25 foot lengths for heavy sets and ±0.45 for warm-up/light bars to account for perspective and bar-end tracking jitter."
+    advisory: false
+    feedback_meet: "Tracked bar end remained close to the midfoot plumb line throughout the rep."
+    feedback_miss: "Tracked bar drifted horizontally away from the midfoot plumb line. Keep balance centered over the arch of the foot."
+    feedback_cannot_assess: "Bar-over-midfoot could not be assessed because bar tracking was lost for too much of the rep, feet were unclear, or uncertainty spanned the tolerance."
+    enabled: true
+
+  - id: bar_path_vertical
+    title: "Vertical bar path"
+    ref_pages: [6, 7, 9, 10, 11]
+    paraphrase: "Gravity acts strictly downward, so a straight vertical line is the most efficient bar path. Horizontal bar travel is extra effort not directed against gravity."
+    required_landmarks: [bar, heel, foot_index]
+    assessable: "yes"
+    measurement_key: barPathExcursion
+    source_value: "Straight vertical line is the most efficient path; horizontal motion does not perform work against gravity (p. 6-7, p. 11)."
+    our_tolerance:
+      label: "Engineering tolerance (not in reference)"
+      metric: max
+      value: 0.30
+      unit: "foot_lengths"
+      reason: "The reference gives no numeric drift limit. 0.30 foot lengths (~7-8 cm) separates minor natural wobble/tracking noise from clear forward-backward bar looping."
+    advisory: false
+    feedback_meet: "Bar moved along a compact, nearly vertical path with limited horizontal swing."
+    feedback_miss: "Bar traveled horizontally between descent and ascent. Aim for a tighter vertical path over midfoot."
+    feedback_cannot_assess: "Bar path verticality could not be assessed because bar tracking lost lock or uncertainty spanned the threshold."
+    enabled: true
+
+  - id: back_angle_bottom
+    title: "Back angle at bottom (advisory)"
+    ref_pages: [9, 22, 32, 35]
+    paraphrase: "The back angle is the torso plane relative to the floor (Fig. 2-5). In the unloaded learning position, the reference notes about 45 degrees (Fig. 2-13, p. 22). Common faults are being too vertical or too horizontal (p. 35)."
+    required_landmarks: [hip, shoulder]
+    assessable: "partly"
+    measurement_key: backAngleBottom
+    source_value: "About 45 degrees at the unloaded bottom position; not vertical (p. 22). Advisory only — depends on lifter proportions and load."
+    our_tolerance:
+      label: "Engineering advisory range (not in reference)"
+      metric: advisory_range
+      value: 30
+      max_value: 60
+      unit: "deg"
+      reason: "The reference mentions 'about 45 degrees' for an unloaded squat without strict min/max bounds. We treat 30°-60° as an advisory reference band only (never pass/fail) and downgrade when the shoulder is occluded by plates."
+    advisory: true
+    feedback_meet: "Torso angle sat near the reference's moderate forward-lean band (advisory only)."
+    feedback_miss: "Torso angle fell outside the advisory band (more vertical or more horizontal than the unloaded ~45° guide). Treat as context, not a fail."
+    feedback_cannot_assess: "Back angle could not be assessed reliably because the shoulder was occluded (for example, by a bumper plate) or uncertainty spanned the advisory range."
+    enabled: true
+
+  - id: hips_lead_ascent
+    title: "Hips drive the ascent (chest does not rise first)"
+    ref_pages: [22, 23, 35]
+    paraphrase: "Out of the bottom, drive the hips straight up rather than lifting the chest first. Raising the chest early makes the back angle too vertical too soon."
+    required_landmarks: [hip, shoulder]
+    assessable: "partly"
+    measurement_key: ascentBackAngleDelta
+    source_value: "Hip extension initiates the upward drive out of the bottom; lifting the chest first is a listed error (p. 22-23, p. 35)."
+    our_tolerance:
+      label: "Engineering tolerance (not in reference)"
+      metric: ascent_max_increase
+      value: 8.0
+      unit: "deg"
+      reason: "The reference gives no degree limit. Allowing up to +8° increase in back angle over the first 30% of ascent filters pose jitter and flags only clear chest-first rising."
+    advisory: false
+    feedback_meet: "Back angle held steady through early ascent rather than tipping vertical chest-first."
+    feedback_miss: "Back angle became noticeably more vertical in early ascent, suggesting the chest rose ahead of the hips."
+    feedback_cannot_assess: "Ascent sequencing could not be assessed reliably because the shoulder was occluded or landmark uncertainty spanned the threshold."
+    enabled: true
+
+  - id: feet_flat
+    title: "Feet stay flat at bottom"
+    ref_pages: [22]
+    paraphrase: "Both feet stay flat on the floor at the bottom position (Fig. 2-13), maintaining a stable midfoot base."
+    required_landmarks: [heel, foot_index]
+    assessable: "yes"
+    measurement_key: heelLiftBottom
+    source_value: "Feet are flat on the ground at the bottom (p. 22)."
+    our_tolerance:
+      label: "Engineering tolerance (not in reference)"
+      metric: max
+      value: 0.08
+      unit: "foot_lengths"
+      reason: "The reference specifies flat feet without a pixel tolerance. Allowing 0.08 foot lengths accommodates small shoe compression and pose jitter while catching clear heel lift."
+    advisory: false
+    feedback_meet: "Heel stayed planted near its standing baseline at the bottom of the rep."
+    feedback_miss: "Heel lifted noticeably off its standing baseline at the bottom. Keep weight settled across the whole foot."
+    feedback_cannot_assess: "Foot contact could not be assessed reliably because heel/toe landmarks were obscured or uncertainty spanned the lift tolerance."
+    enabled: true
+
+  - id: knees_past_toes
+    title: "Knees slightly ahead of toes (advisory)"
+    ref_pages: [22]
+    paraphrase: "In the bottom position described on p. 22 (Fig. 2-13), the knees are positioned just a little forward of the toes."
+    required_landmarks: [knee, foot_index]
+    assessable: "yes"
+    measurement_key: kneePastToeBottom
+    source_value: "Knees are 'just a little forward of the toes' at the bottom (p. 22)."
+    our_tolerance:
+      label: "Engineering advisory range (not in reference)"
+      metric: advisory_range
+      value: -0.15
+      max_value: 0.45
+      unit: "foot_lengths"
+      reason: "The reference uses qualitative phrasing ('just a little forward'). Proportions vary across lifters, so -0.15 to +0.45 foot lengths is advisory only."
+    advisory: true
+    feedback_meet: "Knees sat slightly ahead of or right near the toe line at the bottom (advisory)."
+    feedback_miss: "Knees sat well behind or well ahead of the toe line relative to the advisory range."
+    feedback_cannot_assess: "Knee-to-toe position could not be assessed due to unclear knee or toe landmarks."
+    enabled: true
+
+  - id: eye_gaze
+    title: "Eyes down / floor gaze (low confidence)"
+    ref_pages: [22, 23, 24, 25, 26, 32, 35]
+    paraphrase: "Keep the chin slightly down and eyes fixed on a spot on the floor 4-5 feet ahead rather than looking up at the ceiling."
+    required_landmarks: [ear, nose]
+    assessable: "partly"
+    measurement_key: eyeGazePitch
+    source_value: "Eyes looking down at the floor 4-5 feet in front; chin down slightly (p. 24, p. 26)."
+    our_tolerance:
+      label: "Engineering tolerance (not in reference)"
+      metric: max
+      value: 5.0
+      unit: "deg"
+      reason: "Eye pupils are not visible from a side-view barbell video and bumper plates frequently block the head. We use ear-to-nose pitch only as a low-confidence proxy and return Cannot assess whenever head visibility is below threshold."
+    advisory: true
+    feedback_meet: "Head pitch proxy pointed downward/neutral (low confidence — true eye direction is not directly visible)."
+    feedback_miss: "Head pitch proxy appeared angled upward (low confidence — verify gaze directly)."
+    feedback_cannot_assess: "Eye gaze cannot be assessed because the head/face is occluded (e.g., behind a bumper plate) or head landmarks have low confidence."
+    enabled: true
+
+  - id: knees_out
+    title: "Knees shoved out"
+    ref_pages: [14, 22, 33, 35]
+    paraphrase: "Knees should track outward parallel to the angled feet throughout descent and bottom."
+    required_landmarks: []
+    assessable: "no"
+    measurement_key: null
+    source_value: "Knees shoved out parallel to feet (p. 14, p. 22)."
+    advisory: false
+    feedback_meet: ""
+    feedback_miss: ""
+    feedback_cannot_assess: "Cannot assess from a side-view video. Knee tracking relative to feet requires a front or rear/overhead view."
+    enabled: true
+
+  - id: stance_width
+    title: "Stance width"
+    ref_pages: [14, 19, 32, 35]
+    paraphrase: "Heels should be approximately shoulder width apart."
+    required_landmarks: []
+    assessable: "no"
+    measurement_key: null
+    source_value: "Heels about shoulder width apart (p. 14, p. 19)."
+    advisory: false
+    feedback_meet: ""
+    feedback_miss: ""
+    feedback_cannot_assess: "Cannot assess from a side-view video. Heel spacing requires a front or rear view."
+    enabled: true
+
+  - id: toe_angle
+    title: "Toe angle (~30°)"
+    ref_pages: [14, 19, 32, 35]
+    paraphrase: "Toes should be pointed outward at roughly 30 degrees."
+    required_landmarks: []
+    assessable: "no"
+    measurement_key: null
+    source_value: "Toes pointed out about 30 degrees (p. 14, p. 19)."
+    advisory: false
+    feedback_meet: ""
+    feedback_miss: ""
+    feedback_cannot_assess: "Cannot assess from a side-view video. Foot turnout angle requires an overhead or front view."
+    enabled: true
+
+  - id: bar_position_scapula
+    title: "Bar position on scapula"
+    ref_pages: [13, 29, 30, 35]
+    paraphrase: "Low-bar position sits just below the spine of the scapula on the rear deltoid shelf."
+    required_landmarks: []
+    assessable: "no"
+    measurement_key: null
+    source_value: "Just below the spine of the scapula (p. 13, p. 29-30)."
+    advisory: false
+    feedback_meet: ""
+    feedback_miss: ""
+    feedback_cannot_assess: "Cannot assess from a side-view video. Plates and arms block the contact point on the upper back; use a rear-angle photo."
+    enabled: true
+
+  - id: grip_and_wrists
+    title: "Grip width, thumbs & wrists"
+    ref_pages: [27, 28, 29]
+    paraphrase: "Even grip between knurl markings, thumbs on top of the bar, straight wrists aligned with forearms."
+    required_landmarks: []
+    assessable: "no"
+    measurement_key: null
+    source_value: "Even grip, thumbs on top, straight wrists (p. 27-29)."
+    advisory: false
+    feedback_meet: ""
+    feedback_miss: ""
+    feedback_cannot_assess: "Cannot assess from a side-view video. Hand/wrist alignment is occluded by the plates and torso; use a rear-angle close-up."
+    enabled: true
+
+  - id: rack_height_walkout
+    title: "Rack height & walkout"
+    ref_pages: [26, 27, 30, 31, 33, 35]
+    paraphrase: "Set rack around mid-sternum, step backward out of the rack in one step, and walk forward into the uprights to rack."
+    required_landmarks: []
+    assessable: "no"
+    measurement_key: null
+    source_value: "Mid-sternum rack height; step back once; walk forward into uprights to rack (p. 27, p. 30-33)."
+    advisory: false
+    feedback_meet: ""
+    feedback_miss: ""
+    feedback_cannot_assess: "Cannot assess reliably in this trimmed rep analysis. Walkout and racking segments are excluded from rep counting by design."
+    enabled: true
+
+  - id: muscle_use
+    title: "Posterior chain muscle recruitment"
+    ref_pages: [1, 2, 3, 4, 12, 13, 15, 16]
+    paraphrase: "The squat recruits the hamstrings, glutes, and adductors across a full range of motion."
+    required_landmarks: []
+    assessable: "no"
+    measurement_key: null
+    source_value: "Active recruitment of hamstrings, glutes, and adductors (p. 1-4)."
+    advisory: false
+    feedback_meet: ""
+    feedback_miss: ""
+    feedback_cannot_assess: "Cannot assess from video. Internal muscle activation is not directly observable on camera."
+    enabled: true

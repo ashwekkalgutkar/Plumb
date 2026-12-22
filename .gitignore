@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+.env
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+.vercel/
+
+# Private assignment source media and local evidence may contain user video frames.
+/docs/AI_Engineer_Hiring_Assignment.pdf
+/docs/vidssave.com Back Squat (side view) 720P.mp4
+/evidence/
+
+.vercel
