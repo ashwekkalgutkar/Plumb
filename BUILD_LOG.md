@@ -129,3 +129,8 @@ Real timestamps (IST, +05:30). Every decision, verification run, and agent mista
 
 ## 2026-12-22 22:24:52 +05:30 — Published to GitHub
 - Pushed the verified source and UI-only screenshots to `https://github.com/ashwekkalgutkar/Plumb` on `main`. GitHub confirmed source commit `35bf13359fb38bd494d191eb55e1258b91f67148`; the local branch matched `origin/main` and the worktree was clean.
+
+## 2026-12-22 22:48:50 +05:30 — M6 production deployment verified
+- Deployed the current M6 build to Vercel production. Deployment `dpl_GTRetWhkqH6aQovnC9F9xtCYNwBF` reached `READY` and was aliased to `https://squats-measuring.vercel.app`.
+- Browser verification of `/accuracy` showed the Plumb title/branding and the interactive 30-Frame Verification Tool with local-video instructions, replacing the earlier M1 placeholder.
+- Vercel CLI warned that version 69.7.0 prefers Node >=22 while this environment has Node 20.11.1; despite the warning, the remote build and production alias completed successfully.

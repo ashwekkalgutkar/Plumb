@@ -7,9 +7,8 @@ draws pose and bar evidence over the source video, evaluates configurable rules 
 and makes uncertain evidence explicit. It does not make medical or injury claims.
 
 **Live demo:** [squats-measuring.vercel.app](https://squats-measuring.vercel.app)  
-The live Vercel URL is the earlier M1 pose-overlay deployment. The current M2–M6 analysis,
-rulebook, method, and accuracy work is included in this repository but has not been deployed to
-that URL.
+The production deployment now includes the M2–M6 analysis, rulebook, method, and 30-frame Accuracy
+tool. Video and annotations remain local to the browser.
 
 ## Screenshots
 
@@ -110,7 +109,8 @@ lifter. See [BUILD_LOG.md](./BUILD_LOG.md) for the reported frame details and ve
 - The depth comparison is a proxy; the plate error is for the detector candidate, not the tracker.
 - Side-view footage cannot establish every criterion. Unsupported or unimplemented measurements
   remain **Cannot assess**; uncertainty-flipped verdicts are downgraded.
-- The live Vercel deployment is still M1; the repository contains later local milestones.
+- Pose and suitability judgments remain estimates; review each call’s evidence rather than treating
+  this prototype as an authoritative assessment.
 
 ## AI use
 
